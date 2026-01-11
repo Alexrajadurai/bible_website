@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Daily Bible Word</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Daily Bible Word</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Today</a>
+                <a href="calendar.html" class="nav-link active">Calendar</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="calendar-header">
+            <h2 class="calendar-title">365 Days of Scripture</h2>
+            <div class="month-selector">
+                <button class="month-nav-btn" id="prevMonth">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <span class="current-month" id="currentMonth">January</span>
+                <button class="month-nav-btn" id="nextMonth">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="modal hidden" id="dayModal">
+            <div class="modal-overlay" id="modalOverlay"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <div class="modal-date" id="modalDate"></div>
+                
+                <div class="modal-body">
+                    <h2 class="modal-word" id="modalWord">Loading...</h2>
+                    <p class="modal-verse" id="modalVerse">Loading verse...</p>
+                    <p class="modal-reference" id="modalReference"></p>
+                    
+                    <div class="modal-reflection">
+                        <h3>Reflection</h3>
+                        <p id="modalReflection">Loading reflection...</p>
+                    </div>
+                    
+                    <div class="audio-player">
+                        <button class="play-btn" id="modalPlayBtn">
+                            <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                        </button>
+                        <div class="audio-progress">
+                            <div class="progress-bar" id="modalProgressBar"></div>
+                        </div>
+                        <span class="audio-time" id="modalAudioTime">0:00</span>
+                        <audio id="modalAudioPlayer" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="calendar.js"></script>
+</body>
+</html>

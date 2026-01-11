@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Bible Word</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Daily Bible Word</h1>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Today</a>
+                <a href="calendar.html" class="nav-link">Calendar</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="date-display" id="dateDisplay"></div>
+        
+        <div class="card-container" id="cardContainer">
+            <div class="card" id="mainCard">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="word-section">
+                        <h2 class="word-label">Today's Word</h2>
+                        <h1 class="daily-word" id="dailyWord">Loading...</h1>
+                    </div>
+                    
+                    <div class="verse-section">
+                        <p class="verse-text" id="verseText">Loading verse...</p>
+                        <p class="verse-reference" id="verseReference"></p>
+                    </div>
+                    
+                    <div class="reflection-section">
+                        <h3 class="reflection-title">Reflection</h3>
+                        <p class="reflection-text" id="reflectionText">Loading reflection...</p>
+                    </div>
+                    
+                    <div class="audio-section">
+                        <div class="audio-player">
+                            <button class="play-btn" id="playBtn">
+                                <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="4" width="4" height="16"></rect>
+                                    <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                            </button>
+                            <div class="audio-progress">
+                                <div class="progress-bar" id="progressBar"></div>
+                            </div>
+                            <span class="audio-time" id="audioTime">0:00</span>
+                            <audio id="audioPlayer" preload="metadata"></audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-btn" id="prevBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+            </button>
+            <button class="nav-btn" id="nextBtn">
+                Next
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
